@@ -7,7 +7,16 @@ export async function connectDatabase(): Promise<void> {
     await mongoose.connect(env.mongoUri);
     logger.info('MongoDB connected');
   } catch (error) {
-    logger.error(error, 'MongoDB connection failed');
-    process.exit(1);
+    logger.error({error}, 'MongoDB connection failed');
+    throw error;
+  }
+}
+export async function disconnectDatabase(): Promise<void> {
+  try {
+    await mongoose.connection.close();
+    logger.info('MongoDB disconnected');
+  } catch (error) {
+    logger.error({ error }, 'Error disconnecting MongoDB');
+    throw error;
   }
 }

@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { SupplierService } from '../services/supplier.service';
-import { AuthenticatedRequest } from '../shared/types/authenticated-request';
+import { assertAuthenticated } from '../shared/helpers/assertAuthenticated.helper';
 
 export class SupplierController {
   constructor(
@@ -20,7 +20,8 @@ export class SupplierController {
     return res.json(supplier);
   }
 
-  async update(req: AuthenticatedRequest, res: Response) {
+  async update(req: Request, res: Response) {
+    assertAuthenticated(req)
     const supplier = await this.service.update(
       req.user.id,
       req.body
@@ -29,7 +30,8 @@ export class SupplierController {
     return res.json(supplier);
   }
 
-  async delete(req: AuthenticatedRequest, res: Response) {
+  async delete(req: Request, res: Response) {
+    assertAuthenticated(req)
     await this.service.deactivate(req.user.id);
     return res.status(204).send();
   }

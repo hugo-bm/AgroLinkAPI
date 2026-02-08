@@ -1,20 +1,17 @@
 import { z } from 'zod';
+import { isValidCnpj } from '../shared/utils/cnpj';
+
+const whatsappRegex = /^(\+55)?\d{2}9\d{8}$/;
+const instagramRegex = /^@[a-zA-Z0-9._]{1,30}$/;
 
 /**
  * Password must contain up to 8 alphanumeric characters.
  */
 const passwordSchema = z
   .string()
-  .min(6)
-  .max(8)
-  .regex(/^[a-zA-Z0-9]+$/, 'Password must be alphanumeric');
-
-/**
- * CNPJ basic format validation.
- */
-const cnpjSchema = z
-  .string()
-  .regex(/^\d{14}$/, 'CNPJ must contain 14 numeric characters');
+  .min(6, 'Password must be at least 6 characters long')
+  .max(8, 'Password must not exceed 8 characters')
+  .regex(/^[a-zA-Z0-9]+$/, 'Password must contain only letters and numbers');
 
 export const createSupplierSchema = z.object({
   name: z.string().min(3),

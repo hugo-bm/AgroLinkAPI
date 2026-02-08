@@ -17,7 +17,9 @@ export function authMiddleware(
 
   try {
     const payload = verifyAccessToken(token);
-    (req as any).user = payload;
+    req.user = {
+      id: payload.sub as string
+    };
     return next();
   } catch {
     throw new AppError('Invalid or expired token', 401);

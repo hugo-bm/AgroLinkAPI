@@ -1,4 +1,5 @@
 import swaggerJSDoc from 'swagger-jsdoc';
+import path from 'path';
 
 export const swaggerSpec = swaggerJSDoc({
   definition: {
@@ -33,5 +34,8 @@ export const swaggerSpec = swaggerJSDoc({
       }
     ]
   },
-  apis: ['./src/docs/*.ts']
+  apis: [
+    path.resolve(__dirname, '../routes/**/*.js'),
+    path.resolve(__dirname, '../routes/**/*.ts')
+  ]
 });

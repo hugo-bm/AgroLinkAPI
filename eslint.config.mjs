@@ -2,19 +2,19 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 
 export default [
-  // Regras base do ESLint
+
   js.configs.recommended,
 
-  // Configuração para TypeScript
   ...tseslint.configs.recommended,
 
   {
-    files: ["**/*.ts", "**/*.tsx"],
+    files: ["**/*.ts"],
     languageOptions: {
       parser: tseslint.parser,
       parserOptions: {
         project: "./tsconfig.json",
-        sourceType: "module",
+        tsconfigRootDir: import.meta.dirname,
+        sourceType: "script",
       },
     },
     rules: {

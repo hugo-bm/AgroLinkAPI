@@ -10,6 +10,7 @@
     "lint": "eslint . --ext .ts",
     "test": "jest"
   },
+  "type": "module",
   "keywords": [],
   "author": "Hugo Batalha Moreno",
   "license": "GPL-3.0",

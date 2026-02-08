@@ -12,6 +12,8 @@ class Env {
   public readonly jwtRefreshSecret = process.env.JWT_REFRESH_SECRET as string;
   public readonly jwtRefreshExpiresIn = process.env.JWT_REFRESH_EXPIRES_IN as string;
 
+  public readonly bcryptSaltRounds = Number(process.env.BCRYPT_SALT_ROUNDS || 10);
+
   public readonly logLevel = process.env.LOG_LEVEL || 'info';
 
   private static instance: Env;

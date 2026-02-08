@@ -20,6 +20,27 @@ export class SupplierController {
     return res.json(supplier);
   }
 
+  async search(req: Request, res: Response) {
+    const term = String(req.query.term || '').trim();
+  
+    if (!term) {
+      return res.status(400).json({
+        message: 'Search term is required'
+      });
+    }
+  
+    const page = Number(req.query.page) || 1;
+    const limit = Math.min(Number(req.query.limit) || 10, 50);
+  
+    const suppliers = await this.service.search(term, page, limit);
+  
+    return res.json({
+      data: suppliers,
+      page,
+      limit
+    });
+  }
+
   async update(req: Request, res: Response) {
     assertAuthenticated(req)
     const supplier = await this.service.update(

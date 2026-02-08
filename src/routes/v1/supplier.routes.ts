@@ -4,6 +4,135 @@ import { authMiddleware } from '../../middlewares/auth.middleware';
 
 const router = Router();
 const controller = new SupplierController();
+
+// swagger schemas
+
+/**
+ * @openapi
+ * components:
+ *   schemas:
+ *     Contact:
+ *       type: object
+ *       properties:
+ *         phone:
+ *           type: string
+ *         whatsapp:
+ *           type: string
+ *           example: "11999999999"
+ *         email:
+ *           type: string
+ *           format: email
+ *         instagram:
+ *           type: string
+ *           example: "@agrolink"
+ *         website:
+ *           type: string
+ *           format: uri
+ *
+ *     Address:
+ *       type: object
+ *       required:
+ *         - street
+ *         - shortDescription
+ *         - city
+ *         - state
+ *       properties:
+ *         street:
+ *           type: string
+ *         number:
+ *           type: string
+ *         noNumber:
+ *           type: boolean
+ *           example: false
+ *         shortDescription:
+ *           type: string
+ *         city:
+ *           type: string
+ *         state:
+ *           type: string
+ *           example: "SP"
+ */
+
+/**
+ * @openapi
+ * components:
+ *   schemas:
+ *     CreateSupplier:
+ *       type: object
+ *       required:
+ *         - name
+ *         - cnpj
+ *         - password
+ *         - description
+ *         - contact
+ *         - address
+ *       properties:
+ *         name:
+ *           type: string
+ *           minLength: 3
+ *         cnpj:
+ *           type: string
+ *           example: "12345678000195"
+ *         password:
+ *           type: string
+ *           minLength: 6
+ *           maxLength: 8
+ *           description: Alphanumeric password (6–8 characters)
+ *         description:
+ *           type: string
+ *           minLength: 10
+ *         contact:
+ *           $ref: '#/components/schemas/Contact'
+ *         address:
+ *           $ref: '#/components/schemas/Address'
+ */
+
+/**
+ * @openapi
+ * components:
+ *   schemas:
+ *     UpdateSupplier:
+ *       type: object
+ *       properties:
+ *         description:
+ *           type: string
+ *           minLength: 10
+ *         contact:
+ *           $ref: '#/components/schemas/Contact'
+ *         address:
+ *           $ref: '#/components/schemas/Address'
+ */
+/**
+ * @openapi
+ * components:
+ *   schemas:
+ *     SupplierResponse:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: string
+ *         name:
+ *           type: string
+ *         cnpj:
+ *           type: string
+ *         description:
+ *           type: string
+ *         contact:
+ *           $ref: '#/components/schemas/Contact'
+ *         address:
+ *           $ref: '#/components/schemas/Address'
+ *         active:
+ *           type: boolean
+ *         createdAt:
+ *           type: string
+ *           format: date-time
+ *         updatedAt:
+ *           type: string
+ *           format: date-time
+ */
+
+// routes
+
 /**
  * @openapi
  * /supplier/search:

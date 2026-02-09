@@ -5,6 +5,7 @@ dotenv.config();
 class Env {
   public readonly nodeEnv = process.env.NODE_ENV || 'development';
   public readonly port = Number(process.env.PORT || 3000);
+  public readonly hostname = process.env.HOSTNAME || "0.0.0.0";
   public readonly mongoUri = process.env.MONGO_URI as string;
 
   public readonly jwtSecret = process.env.JWT_SECRET as string;

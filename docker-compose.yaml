@@ -33,7 +33,15 @@ services:
         - "9090:9090"
       networks:
         - api-network
-
+  grafana:
+      image: grafana/grafana
+      container_name: grafana
+      ports:
+        - "3001:3000"
+      depends_on:
+        - prometheus
+      networks:
+        - api-network
 
 volumes:
   mongo_data:

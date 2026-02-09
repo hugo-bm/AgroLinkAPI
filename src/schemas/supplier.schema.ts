@@ -73,7 +73,7 @@ export const updateSupplierSchema = z.object({
     )
     .optional(),
     website: z.url('Website must be a valid URL').optional()
-  }),
+  }).optional(),
 
   address: z
     .object({

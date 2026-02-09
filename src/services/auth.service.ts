@@ -1,18 +1,18 @@
-import { SupplierModel } from '../models/supplier.model';
-import { comparePassword } from '../shared/utils/password';
+import { SupplierModel } from "../models/supplier.model";
+import { comparePassword } from "../shared/utils/password";
 import {
   generateAccessToken,
   generateRefreshToken,
-  verifyRefreshToken
-} from '../shared/utils/jwt';
-import { AppError } from '../shared/errors/AppError';
+  verifyRefreshToken,
+} from "../shared/utils/jwt";
+import { AppError } from "../shared/errors/AppError";
 
 export class AuthService {
   static async login(cnpj: string, password: string) {
-    const supplier = await SupplierModel.findOne({ cnpj });
+    const supplier = await SupplierModel.findOne({cnpj});
 
     if (!supplier || !supplier.active) {
-      throw new AppError('Invalid credentials', 401);
+      throw new AppError("Invalid credentials", 401);
     }
 
     const passwordMatch = await comparePassword(
@@ -21,17 +21,17 @@ export class AuthService {
     );
 
     if (!passwordMatch) {
-      throw new AppError('Invalid credentials', 401);
+      throw new AppError("Invalid credentials", 401);
     }
 
     const payload = {
       sub: supplier.id,
-      active: supplier.active
+      active: supplier.active,
     };
 
     return {
       accessToken: generateAccessToken(payload),
-      refreshToken: generateRefreshToken(payload)
+      refreshToken: generateRefreshToken(payload),
     };
   }
 
@@ -40,10 +40,10 @@ export class AuthService {
       const payload = verifyRefreshToken(refreshToken);
 
       return {
-        accessToken: generateAccessToken(payload)
+        accessToken: generateAccessToken(payload),
       };
     } catch {
-      throw new AppError('Invalid refresh token', 401);
+      throw new AppError("Invalid refresh token", 401);
     }
   }
 }

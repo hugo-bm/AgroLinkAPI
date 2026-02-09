@@ -14,7 +14,6 @@ export const app = express();
 app.use(helmet());
 app.use(express.json());
 app.use(metricsMiddleware);
-app.use(errorMiddleware)
 app.use(routes);
-
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use(errorMiddleware)

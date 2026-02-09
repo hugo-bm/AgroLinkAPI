@@ -7,7 +7,7 @@ import { logger } from './config/logger';
 async function bootstrap() {
   await connectDatabase();
 
-  const server = app.listen(env.port, () => {
+  const server = app.listen(env.port,env.hostname, () => {
     logger.info(`Server running on port ${env.port}`);
   });
   const gracefulShutdown = (signal: NodeJS.Signals) => {

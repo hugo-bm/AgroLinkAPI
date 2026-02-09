@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { metricsRegistry } from '../config/metrics';
+import { metricsRegistry } from '../../config/metrics';
 
 const router = Router();
 

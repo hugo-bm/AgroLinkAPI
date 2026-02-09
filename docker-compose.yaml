@@ -24,6 +24,16 @@ services:
     networks:
       - api-network
 
+  prometheus:
+      image: prom/prometheus
+      container_name: prometheus
+      volumes:
+        - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      ports:
+        - "9090:9090"
+      networks:
+        - api-network
+
 
 volumes:
   mongo_data:
